@@ -2,7 +2,11 @@
 
 Aplicação de terminal para registrar leitores e livros, controlar empréstimos e devoluções e atender reservas na ordem de chegada. Base do trabalho: [biblioteca_v8_brunaCardoso.c](biblioteca_v8_brunaCardoso.c).
 
-**Integrantes informados:** Bruna. A composição completa do grupo está pendente.
+## Integrantes
+
+- Bruna Rodrigues Cardoso
+- Isaac Vitor Silva Bertonha
+- Mariana Assis Ferreira
 
 ## Executar
 
