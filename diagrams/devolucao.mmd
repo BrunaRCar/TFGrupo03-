@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor O as Operador
+    participant C as Command
+    participant L as Library
+    participant S as SQLiteStore
+    participant B as SQLite
+    participant E as Events
+    O->>C: chamada · devolver cliente livro
+    C->>L: chamada · return_book
+    L->>S: chamada · transaction e state
+    S->>B: chamada · BEGIN IMMEDIATE e SELECT
+    L->>L: chamada · check_return
+    alt devolução válida
+        L->>S: chamada · return_book e record
+        S->>B: chamada · DELETE, UPDATE, INSERT e COMMIT
+        L->>E: evento · devolução confirmada
+        E-->>O: fluxo · próximo cliente, se houver
+    else regra recusada ou falha ao gravar
+        S->>B: chamada · ROLLBACK
+        C-->>O: fluxo · erro no terminal
+    end

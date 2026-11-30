@@ -1,0 +1,9 @@
+flowchart LR
+    O["Pessoa operadora"]
+    subgraph B["Sistema Biblioteca"]
+        A["Aplicação CLI · Python"]
+        D[("Banco local · SQLite")]
+    end
+    O -->|chamada: comando| A
+    A -->|arquivo: dados SQLite| D
+    A -->|fluxo: saída de terminal| O
