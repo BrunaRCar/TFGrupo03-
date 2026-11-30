@@ -20,7 +20,7 @@ O histórico acompanha a confirmação. Uma falha de assinante após o commit n�
 
 ## Implementação
 
-PR de implementação pendente de abertura no GitHub.
+[PR #1 — Implementação da circulação](https://github.com/BrunaRCar/TFGrupo03-/pull/1)
 
 ```python
     def return_book(self, client: int, book: int) -> None:

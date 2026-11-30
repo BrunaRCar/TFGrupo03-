@@ -20,7 +20,7 @@ Instalação simples e baixa dependência operacional. A estação local precisa
 
 ## Implementação
 
-PR de implementação pendente de abertura no GitHub.
+[PR #1 — Implementação da circulação](https://github.com/BrunaRCar/TFGrupo03-/pull/1)
 
 ```python
 def main(argv: list[str] | None = None) -> int:

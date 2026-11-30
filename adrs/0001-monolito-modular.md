@@ -20,7 +20,7 @@ Implantação conjunta e chamadas locais. Releases e escala continuam compartilh
 
 ## Implementação
 
-PR de implementação pendente de abertura no GitHub.
+[PR #1 — Implementação da circulação](https://github.com/BrunaRCar/TFGrupo03-/pull/1)
 
 ```python
     try:
