@@ -7,6 +7,7 @@ Aplicação de terminal para registrar leitores e livros, controlar empréstimos
 - Bruna Rodrigues Cardoso
 - Isaac Vitor Silva Bertonha
 - Mariana Assis Ferreira
+- Hector Lopes
 
 ## Executar
 

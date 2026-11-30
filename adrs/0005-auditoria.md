@@ -1,6 +1,6 @@
 # ADR 0005 — Histórico transacional e eventos após confirmação
 
-**Status:** Proposto para revisão do grupo.
+**Status:** Substituído pelo [ADR 0006](0006-historico-com-proximo-da-fila.md).
 
 ## Contexto
 

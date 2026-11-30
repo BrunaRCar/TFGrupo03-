@@ -1,6 +1,6 @@
 # Observabilidade
 
-Com `--log`, o sistema escreve eventos JSON no stderr. Isso permite identificar qual operação foi confirmada e quais códigos participaram, sem misturar logs com a saída de consultas. O evento contém operação, cliente, livro e próximo cliente quando aplicável. O histórico persistente continua disponível pelo comando `historico`.
+Com `--log`, o sistema escreve eventos JSON no stderr. Isso permite identificar qual operação foi confirmada e quais códigos participaram, sem misturar logs com a saída de consultas. O evento contém operação, cliente, livro e próximo cliente quando aplicável. O histórico persistente continua disponível pelo comando `historico` e, desde o [ADR 0006](../adrs/0006-historico-com-proximo-da-fila.md), também guarda o próximo cliente da fila em cada devolução.
 
 ```python
 def log_event(event: Event) -> None:
