@@ -1,0 +1,18 @@
+classDiagram
+    class Library
+    class Events {
+      +publish(event)
+    }
+    class Subscriber {
+      <<callable>>
+    }
+    class LogEvent {
+      <<função>>
+    }
+    class ShowPriority {
+      <<função>>
+    }
+    Library --> Events
+    Events o-- Subscriber
+    LogEvent ..|> Subscriber
+    ShowPriority ..|> Subscriber

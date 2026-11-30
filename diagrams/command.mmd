@@ -1,0 +1,13 @@
+classDiagram
+    class Command {
+      +register(subparsers)
+      +execute(options, library, queries)
+    }
+    class Argument
+    class Library
+    class Queries {
+      <<interface>>
+    }
+    Command o-- Argument
+    Command ..> Library : ações de circulação
+    Command ..> Queries : ações de consulta

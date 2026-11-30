@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph B["Aplicação CLI · Python"]
+        C["Terminal · cli.py"]
+        A["Casos de uso e portas · application.py"]
+        R["Regras de circulação · domain.py"]
+        S["Adaptador · sqlite_store.py"]
+        O["Assinantes · cli.py"]
+    end
+    D[("Arquivo SQLite")]
+    C -->|chamada| A
+    C -->|chamada: consultas| S
+    A -->|chamada| R
+    A -->|chamada via porta de persistência| S
+    A -->|evento síncrono| O
+    S -->|arquivo| D

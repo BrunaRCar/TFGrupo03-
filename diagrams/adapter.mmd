@@ -1,0 +1,13 @@
+classDiagram
+    class Library
+    class CirculationStore {
+      <<interface>>
+      +state(client, book)
+      +loan(client, book)
+      +record(event)
+    }
+    class SQLiteStore
+    class Connection
+    Library ..> CirculationStore
+    SQLiteStore ..|> CirculationStore
+    SQLiteStore --> Connection : traduz operações em SQL
