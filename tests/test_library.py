@@ -63,6 +63,18 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(self.store.loans(), [])
         self.assertEqual(len(self.observed), count)
 
+    def test_return_rolls_back_if_history_cannot_be_written(self):
+        self.library.loan(1, 10)
+        self.library.reserve(2, 10)
+        self.store.connection.execute("DROP TABLE history")
+        event_count = len(self.observed)
+        with self.assertRaises(StorageError):
+            self.library.return_book(1, 10)
+        self.assertEqual(self.store.loans(), [(1, 10)])
+        self.assertEqual(self.store.books(), [(10, "Livro", 0)])
+        self.assertEqual(self.store.reservations(10), [(2, "Leitor 2")])
+        self.assertEqual(len(self.observed), event_count)
+
     def test_observer_failure_does_not_skip_next_subscriber(self):
         def fail(_event):
             raise OSError("Saida indisponivel")
