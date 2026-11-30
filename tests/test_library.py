@@ -85,7 +85,35 @@ class PersistenceTest(unittest.TestCase):
             with closing(sqlite3.connect(database)) as connection:
                 store = SQLiteStore(connection)
                 self.assertEqual(store.loans(), [(1, 10)])
-                self.assertEqual(store.history()[0][1:], ("emprestimo", 1, 10))
+                self.assertEqual(store.history()[0][1:], ("emprestimo", 1, 10, None))
+
+    def test_history_keeps_next_client_after_return(self):
+        with closing(sqlite3.connect(":memory:")) as connection:
+            store = SQLiteStore(connection)
+            library = Library(store.transaction, Events())
+            library.register_client(1, "Leitor 1")
+            library.register_client(2, "Leitor 2")
+            library.register_book(Book(10, "Livro", 1))
+            library.loan(1, 10)
+            library.reserve(2, 10)
+            library.return_book(1, 10)
+            self.assertEqual(store.history()[0][1:], ("devolucao", 1, 10, 2))
+
+    def test_adds_next_client_column_to_old_database(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory, "biblioteca.db")
+            with closing(sqlite3.connect(database)) as connection, connection:
+                connection.execute(
+                    "CREATE TABLE history (id INTEGER PRIMARY KEY, timestamp TEXT NOT NULL "
+                    "DEFAULT CURRENT_TIMESTAMP, operation TEXT NOT NULL, client INTEGER, "
+                    "book INTEGER)"
+                )
+                connection.execute(
+                    "INSERT INTO history(operation, client, book) VALUES ('emprestimo', 1, 10)"
+                )
+            with closing(sqlite3.connect(database)) as connection:
+                store = SQLiteStore(connection)
+                self.assertEqual(store.history()[0][1:], ("emprestimo", 1, 10, None))
 
     def test_cli_parsing_dispatch_and_log(self):
         with tempfile.TemporaryDirectory() as directory:

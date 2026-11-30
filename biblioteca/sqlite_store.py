@@ -19,9 +19,10 @@ CREATE TABLE IF NOT EXISTS reservations (
 );
 CREATE TABLE IF NOT EXISTS history (
     id INTEGER PRIMARY KEY, timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    operation TEXT NOT NULL, client INTEGER, book INTEGER
+    operation TEXT NOT NULL, client INTEGER, book INTEGER, next_client INTEGER
 );
 """
+HISTORY_NEXT_CLIENT = "ALTER TABLE history ADD COLUMN next_client INTEGER"
 
 
 class StorageError(Exception):
@@ -33,6 +34,14 @@ class SQLiteStore:
         self.connection = connection
         self.connection.execute("PRAGMA foreign_keys = ON")
         self.connection.executescript(SCHEMA)
+        self._add_history_next_client()
+
+    def _add_history_next_client(self) -> None:
+        # Bancos criados antes do ADR 0006 nao tem a coluna; CREATE IF NOT EXISTS nao a inclui.
+        columns = {row[1] for row in self.connection.execute("PRAGMA table_info(history)")}
+        if "next_client" not in columns:
+            with self.connection:
+                self.connection.execute(HISTORY_NEXT_CLIENT)
 
     @contextmanager
     def transaction(self) -> Iterator["SQLiteStore"]:
@@ -91,8 +100,8 @@ class SQLiteStore:
 
     def record(self, event: Event) -> None:
         self.connection.execute(
-            "INSERT INTO history(operation, client, book) VALUES (?, ?, ?)",
-            (event.operation, event.client, event.book),
+            "INSERT INTO history(operation, client, book, next_client) VALUES (?, ?, ?, ?)",
+            (event.operation, event.client, event.book, event.next_client),
         )
 
     def clients(self) -> list[tuple]:
@@ -115,5 +124,5 @@ class SQLiteStore:
 
     def history(self) -> list[tuple]:
         return self.connection.execute(
-            "SELECT timestamp, operation, client, book FROM history ORDER BY id DESC"
+            "SELECT timestamp, operation, client, book, next_client FROM history ORDER BY id DESC"
         ).fetchall()
