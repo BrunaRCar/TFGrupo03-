@@ -20,6 +20,8 @@ python -m biblioteca cadastrar-cliente 2 "Beto"
 python -m biblioteca cadastrar-livro 10 "Introdução a algoritmos" 1
 python -m biblioteca emprestar 1 10
 python -m biblioteca reservar 2 10
+python -m biblioteca reservar 3 10
+python -m biblioteca cancelar-reserva 3 10
 python -m biblioteca --log devolver 1 10
 python -m biblioteca emprestar 2 10
 python -m biblioteca historico

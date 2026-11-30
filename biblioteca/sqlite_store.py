@@ -94,6 +94,11 @@ class SQLiteStore:
             "INSERT INTO reservations(book, client) VALUES (?, ?)", (book, client)
         )
 
+    def cancel_reservation(self, client: int, book: int) -> None:
+        self.connection.execute(
+            "DELETE FROM reservations WHERE client=? AND book=?", (client, book)
+        )
+
     def return_book(self, client: int, book: int) -> None:
         self.connection.execute("DELETE FROM loans WHERE client=?", (client,))
         self.connection.execute("UPDATE books SET stock=stock+1 WHERE code=?", (book,))

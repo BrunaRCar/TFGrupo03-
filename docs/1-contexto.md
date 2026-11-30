@@ -1,6 +1,6 @@
 # Contexto
 
-A pessoa que opera uma biblioteca pequena precisa descobrir quais exemplares estão disponíveis, preservar a ordem de atendimento das reservas e recuperar o histórico entre sessões. O sistema inclui cadastro, consulta, empréstimo, devolução e reserva. Quarentena de exemplares, multas, prazos, autenticação e atendimento remoto ficam fora do escopo.
+A pessoa que opera uma biblioteca pequena precisa descobrir quais exemplares estão disponíveis, preservar a ordem de atendimento das reservas e recuperar o histórico entre sessões. O sistema inclui cadastro, consulta, empréstimo, devolução, reserva e cancelamento de reserva. Quarentena de exemplares, multas, prazos, autenticação e atendimento remoto ficam fora do escopo.
 
 O fonte original já reduzia o estoque, vinculava o livro ao cliente e retirava a primeira reserva após o empréstimo:
 

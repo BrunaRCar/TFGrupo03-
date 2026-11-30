@@ -39,6 +39,7 @@ class CirculationStore(Protocol):
     def state(self, client: int, book: int) -> Circulation: ...
     def loan(self, client: int, book: int) -> None: ...
     def reserve(self, client: int, book: int) -> None: ...
+    def cancel_reservation(self, client: int, book: int) -> None: ...
     def return_book(self, client: int, book: int) -> None: ...
     def record(self, event: Event) -> None: ...
 
@@ -90,6 +91,14 @@ class Library:
             store.state(client, book).check_reservation(client)
             store.reserve(client, book)
             event = Event("reserva", client, book)
+            store.record(event)
+        self.events.publish(event)
+
+    def cancel_reservation(self, client: int, book: int) -> None:
+        with self.transaction() as store:
+            store.state(client, book).check_cancel(client)
+            store.cancel_reservation(client, book)
+            event = Event("cancelamento_reserva", client, book)
             store.record(event)
         self.events.publish(event)
 

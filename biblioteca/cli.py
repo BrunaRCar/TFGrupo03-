@@ -105,6 +105,12 @@ def commands() -> tuple[Command, ...]:
             (client, book),
         ),
         Command(
+            "cancelar-reserva",
+            "Sai da fila de espera",
+            lambda lib, _, *args: lib.cancel_reservation(*args),
+            (client, book),
+        ),
+        Command(
             "devolver",
             "Devolve um exemplar",
             lambda lib, _, *args: lib.return_book(*args),
