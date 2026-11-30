@@ -9,4 +9,3 @@
 - ADR, princípio ou padrão aplicado (quando pertinente)
 - Trecho e link para as linhas do código
 - Resultado do lint e dos testes
-
