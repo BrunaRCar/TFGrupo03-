@@ -2,7 +2,7 @@
 
 ## Command — comportamental
 
-O terminal precisa despachar cadastro, circulação e consulta de formas diferentes. Cada `Command` transporta uma solicitação como objeto com nome, argumentos e ação. O parser seleciona o objeto e a composição usa o mesmo método para despachar qualquer comando. A inclusão de um comando fica concentrada na tabela. O custo é encapsular e vincular ações que poderiam ser chamadas diretamente.
+O terminal precisa despachar cadastro, circulação e consulta de formas diferentes. Cada `Command` transporta uma solicitação como objeto com nome, argumentos e ação. O parser seleciona o objeto e a composição usa o mesmo método para despachar qualquer comando. A inclusão de um comando fica concentrada na tabela: `cancelar-reserva` entrou só como mais um `Command`, sem alterar `register` nem `execute`. O custo é encapsular e vincular ações que poderiam ser chamadas diretamente.
 
 ```python
 class Command:
@@ -32,6 +32,17 @@ class Command:
 ```
 
 [biblioteca/cli.py, linhas 50–73](https://github.com/BrunaRCar/TFGrupo03-/blob/16a11f639a903abbec0899d566a680d2a82663c3/biblioteca/cli.py#L50-L73)
+
+```python
+        Command(
+            "cancelar-reserva",
+            "Sai da fila de espera",
+            lambda lib, _, *args: lib.cancel_reservation(*args),
+            (client, book),
+        ),
+```
+
+[biblioteca/cli.py, linhas 107–112](https://github.com/BrunaRCar/TFGrupo03-/blob/f7cc83054aba15f854f15d23c50ffa8fc2feafd0/biblioteca/cli.py#L107-L112)
 
 ```mermaid
 classDiagram

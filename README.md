@@ -17,9 +17,12 @@ Use Python 3.12 ou superior. A aplicação usa a biblioteca padrão.
 python -m biblioteca --help
 python -m biblioteca cadastrar-cliente 1 "Ana"
 python -m biblioteca cadastrar-cliente 2 "Beto"
+python -m biblioteca cadastrar-cliente 3 "Carla"
 python -m biblioteca cadastrar-livro 10 "Introdução a algoritmos" 1
 python -m biblioteca emprestar 1 10
 python -m biblioteca reservar 2 10
+python -m biblioteca reservar 3 10
+python -m biblioteca cancelar-reserva 3 10
 python -m biblioteca --log devolver 1 10
 python -m biblioteca emprestar 2 10
 python -m biblioteca historico

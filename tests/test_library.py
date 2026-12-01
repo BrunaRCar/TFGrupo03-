@@ -45,6 +45,24 @@ class LibraryTest(unittest.TestCase):
         with self.assertRaisesRegex(RuleViolation, Error.FULL):
             self.library.reserve(5, 10)
 
+    def test_cancel_reservation_frees_queue_slot(self):
+        self.library.loan(1, 10)
+        self.library.reserve(2, 10)
+        self.library.reserve(3, 10)
+        self.library.reserve(4, 10)
+        with self.assertRaisesRegex(RuleViolation, Error.FULL):
+            self.library.reserve(5, 10)
+        self.library.cancel_reservation(3, 10)
+        self.assertEqual(self.observed[-1], Event("cancelamento_reserva", 3, 10))
+        self.assertEqual(self.store.reservations(10), [(2, "Leitor 2"), (4, "Leitor 4")])
+        self.library.reserve(5, 10)
+        self.assertEqual(
+            self.store.reservations(10),
+            [(2, "Leitor 2"), (4, "Leitor 4"), (5, "Leitor 5")],
+        )
+        with self.assertRaisesRegex(RuleViolation, Error.NOT_RESERVED):
+            self.library.cancel_reservation(3, 10)
+
     def test_active_loan_and_invalid_return(self):
         self.library.register_book(Book(20, "Outro", 1))
         self.library.loan(1, 10)

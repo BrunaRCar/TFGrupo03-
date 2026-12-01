@@ -14,7 +14,7 @@
 
 ## O — Aberto para extensão, fechado para modificação
 
-O ponto de composição adiciona `log_event` à lista de assinantes quando solicitado. O mecanismo que publica e os casos de uso não precisam conhecer cada novo destino.
+O ponto de composição adiciona `log_event` à lista de assinantes quando solicitado. O mecanismo que publica e os casos de uso não precisam conhecer cada novo destino. O mesmo vale para a tabela de `Command`: `cancelar-reserva` entrou como mais uma entrada, sem mudar o despacho em `execute`.
 
 ```python
     options = parser.parse_args(argv)

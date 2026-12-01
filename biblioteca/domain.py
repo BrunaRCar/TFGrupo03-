@@ -11,6 +11,7 @@ class Error(StrEnum):
     ACTIVE = "Cliente ja possui um emprestimo ativo."
     PRIORITY = "Emprestimo reservado para o primeiro da fila."
     ALREADY_RESERVED = "Cliente ja esta na fila."
+    NOT_RESERVED = "Cliente nao esta na fila."
     FULL = "Fila cheia."
     NOT_BORROWED = "Este livro nao esta emprestado para o cliente."
 
@@ -55,3 +56,7 @@ class Circulation:
     def check_return(self) -> None:
         if self.active_book != self.book.code:
             raise RuleViolation(Error.NOT_BORROWED)
+
+    def check_cancel(self, client: int) -> None:
+        if client not in self.queue:
+            raise RuleViolation(Error.NOT_RESERVED)
